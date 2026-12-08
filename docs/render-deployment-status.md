@@ -8,7 +8,7 @@ This document records the Render deployment state of the portfolio's backend and
 
 | Project | Render service | Public URL | Status |
 |---|---|---|---|
-| Real Estate MCP Server | `real-estate-mcp` | https://real-estate-mcp-lq28.onrender.com/mcp | Deployed; Streamable HTTP host allowlist fix pending |
+| Real Estate MCP Server | `real-estate-mcp` | https://real-estate-mcp-lq28.onrender.com/mcp | Live; Render hostname allowlist fixed; MCP initialize handshake still to be tested |
 | Personal PDF Chatbot | `personal-pdf-chatbot` | https://personal-pdf-chatbot.onrender.com | Live; NVIDIA API key still required for chat |
 | Diabetes API | `diabetes-api` | https://diabetes-api-bwxa.onrender.com | Live; `GET /health` verified |
 | Multi AI Agent | `multi-ai-agent` | https://multi-ai-agent-0lxt.onrender.com | Live; login page verified |
@@ -24,8 +24,8 @@ This document records the Render deployment state of the portfolio's backend and
 - Web-safe mode is enabled. Local document-ingestion and SQLite analysis-queue categories are disabled in web-safe mode.
 - Anonymous requests receive the public role; private client-management tools remain role-restricted.
 - Live integrations that incur provider charges are opt-in and remain disabled by default.
-- Initial deployment succeeded. A public request returned `421 Invalid Host header` because the FastMCP default DNS-rebinding allowlist only accepts localhost. PR #17 adds an allowlist for Render's `RENDER_EXTERNAL_HOSTNAME`: https://github.com/kelly26ici/real-estate-mcp/pull/17
-- After PR #17 merges and redeploys, verify an MCP initialize/list-tools handshake before treating the endpoint as fully operational.
+- Initial deployment succeeded, then the public `/mcp` endpoint returned `421 Invalid Host header` because FastMCP's default DNS-rebinding allowlist only accepts localhost. PR #17 added an allowlist for Render's `RENDER_EXTERNAL_HOSTNAME` and was merged; the follow-up deployment is live: https://github.com/kelly26ici/real-estate-mcp/pull/17
+- A live GET to `/mcp` now passes host validation and returns the expected `406 Not Acceptable` because the probe did not send the MCP client's required `Accept: text/event-stream` header. A full MCP initialize/list-tools handshake still needs a real Streamable HTTP client.
 
 ### Personal PDF Chatbot
 
